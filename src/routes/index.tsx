@@ -9,8 +9,11 @@ import {
   HeartHandshake, Target, ShieldCheck, ArrowRight,
 } from "lucide-react";
 import { ServicesBuilding } from "@/components/ServicesBuilding";
-import heroBg from "@/assets/hero-cleaning-navy.png";
+import heroBg from "@/assets/hero-image.jpg";
 import socialImg from "@/assets/social-impact.jpg";
+import vpimage1 from "@/assets/value-proposition-1.jpg";
+import vpimage2 from "@/assets/value-proposition-2.jpg";
+import vpimage3 from "@/assets/value-proposition-3.jpg";
 
 export const Route = createFileRoute("/")({
   component: LandingPage,
@@ -54,8 +57,7 @@ function Hero() {
         className="absolute inset-0 w-full h-full object-cover object-right pointer-events-none select-none"
         aria-hidden="true"
       />
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to right, rgba(75,94,153,0.72), rgba(75,94,153,0.38) 55%, rgba(75,94,153,0.05))" }} />
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, rgba(222,231,252,0.35), transparent 25%, rgba(37,53,114,0.15))" }} />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 85% 110% at 0% 100%, rgba(37,53,114,0.78), rgba(37,53,114,0.58) 40%, rgba(37,53,114,0.2) 72%, rgba(37,53,114,0))" }} />
 
       <SiteNavigation overlay />
 
@@ -64,13 +66,13 @@ function Hero() {
         <div className="w-full max-w-4xl">
           <ScrollReveal delay={80}>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white text-left" style={{ lineHeight: "1.08" }}>
-              Cuidamos tus espacios. Impulsamos tu bienestar.
+              Un servicio integral con un propósito excepcional.
             </h1>
           </ScrollReveal>
 
           <ScrollReveal delay={160}>
-            <p className="mt-6 max-w-3xl text-lg text-white/90 text-left" style={{ textWrap: "pretty", lineHeight: "1.6" }}>
-              Integramos aseo, cafetería y mantenimiento para que tu organización funcione mejor, con un equipo comprometido y un servicio que genera oportunidades y transforma vidas.
+            <p className="mt-6 max-w-3xl text-lg text-white text-left" style={{ textWrap: "pretty", lineHeight: "1.6" }}>
+              Brindamos soluciones integrales en aseo, mantenimiento de infraestructura, fumigación, jardinería, y servicios personalizados para cuidar los espacios físicos que administras.
             </p>
           </ScrollReveal>
 
@@ -103,7 +105,7 @@ function Services() {
     <section id="servicios" className="py-28 bg-card">
       <div className="max-w-7xl mx-auto px-5">
         <ScrollReveal>
-          <SectionHeading title="Servicios" subtitle="Explora las soluciones para cada zona de tu edificio." className="mb-16" />
+          <SectionHeading title="Servicios" subtitle="Explora las soluciones para cada zona de tu espacio físico." className="mb-16" />
         </ScrollReveal>
 
         <ScrollReveal>
@@ -117,15 +119,15 @@ function Services() {
 /* ─── Estadísticas: cifras provisionales ─── */
 function Statistics() {
   const stats = [
-    { value: "350+", label: "Clientes", description: "Organizaciones que confían en nosotros" },
+    { value: "40+", label: "Clientes", description: "Organizaciones que confían en nosotros" },
     { value: "2.500+", label: "Empleados", description: "Personas que hacen la diferencia cada día" },
-    { value: "28", label: "Ciudades", description: "Ciudades donde operamos en Colombia" },
+    { value: "28", label: "Ciudades", description: "Presencia operativa y logística." },
   ];
 
   return (
     <section id="estadisticas" aria-labelledby="estadisticas-titulo" className="bg-[#405386] py-20 sm:py-28 text-white">
       <div className="max-w-6xl mx-auto px-5">
-        <SectionHeading id="estadisticas-titulo" title="Eminser en cifras" subtitle="Personas, clientes y ciudades que nos conectan." inverse />
+        <SectionHeading id="estadisticas-titulo" title="Eminser en cifras" subtitle="Más de 30 años de experiencia probada con cobertura nacional." inverse />
         <dl className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/15">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center px-5 text-center">
@@ -145,27 +147,27 @@ function ValueProposition() {
   const pillars = [
     {
       icon: Target,
-      image: heroBg,
+      image: vpimage1,
       imageAlt: "Servicio de aseo en un espacio corporativo",
       imagePosition: "center",
-      title: "Soluciones a tu medida",
-      description: "Integramos aseo, cafetería y mantenimiento según las necesidades de tu organización, para que cada espacio acompañe el ritmo de tu operación.",
+      title: "Soluciones a su medida",
+      description: "Contrate solo los servicios que sus instalaciones necesitan, a la medida de su presupuesto.",
     },
     {
       icon: ShieldCheck,
-      image: heroBg,
+      image: vpimage2,
       imageAlt: "Profesional de aseo cuidando los detalles de las instalaciones",
       imagePosition: "right",
-      title: "Confianza en cada detalle",
-      description: "Cuidamos tus instalaciones con un equipo preparado, atención cercana y seguimiento al servicio, para darte tranquilidad en el día a día.",
+      title: "Tecnología",
+      description: "Integramos tecnología, desde software hasta robótica, para elevar la calidad y la eficiencia de cada servicio.",
     },
     {
       icon: HeartHandshake,
-      image: socialImg,
+      image: vpimage3,
       imageAlt: "Equipo de trabajo con uniformes de la empresa",
       imagePosition: "center",
-      title: "Personas con propósito",
-      description: "Ponemos a las personas en el centro del servicio, promoviendo el trabajo digno y el bienestar de quienes cuidan y utilizan tus espacios.",
+      title: "Excelencia operativa",
+      description: "Cada servicio opera con acuerdos de nivel de servicio (ANS) definidos según las necesidades de su operación y medidos con indicadores trazables, para garantizar altos estándares de calidad.",
     },
   ];
 
@@ -173,7 +175,7 @@ function ValueProposition() {
     <section id="nosotros" className="py-28 border-y border-border/40">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
         <ScrollReveal>
-          <SectionHeading title="Propuesta de valor" subtitle="Soluciones a tu medida, confianza y personas con propósito." className="mb-16" />
+          <SectionHeading title="Una operación óptima, ajustada a su presupuesto" subtitle="Tres pilares que nos hacen diferentes." className="mb-16" />
         </ScrollReveal>
 
         <div className="grid auto-rows-fr lg:grid-cols-3 gap-8">

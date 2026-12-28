@@ -6,14 +6,14 @@ import {
 
 // Contenido ficticio para revisar el diseño; reemplazar antes de publicar.
 const reviews = [
-  { name: "Laura Martínez", company: "Empresa Horizonte", rating: 5, description: "El equipo ha sido muy atento y organizado. Nuestros espacios se mantienen impecables y la comunicación ha sido excelente desde el primer día." },
-  { name: "Carlos Ramírez", company: "Grupo Andino", rating: 5, description: "Encontramos un aliado para el cuidado de nuestras instalaciones. Destacamos la puntualidad del personal y la atención a los detalles en cada servicio." },
-  { name: "Ana Torres", company: "Oficinas Central", rating: 4, description: "La coordinación del servicio ha sido sencilla y cercana. El equipo responde a nuestras necesidades y se adapta bien a la operación de nuestras oficinas." },
-  { name: "Jorge Gómez", company: "Industrias Aurora", rating: 5, description: "Valoramos el compromiso de las personas que nos acompañan a diario. Su trabajo nos permite concentrarnos en nuestra operación con mayor tranquilidad." },
-  { name: "Diana López", company: "Centro Empresarial Norte", rating: 5, description: "La presentación de nuestras zonas comunes ha mejorado mucho. Recibimos un servicio constante, con buena disposición para atender cada solicitud." },
-  { name: "Andrés Pérez", company: "Soluciones Prisma", rating: 4, description: "Un equipo amable y dispuesto a escuchar. Nos han acompañado en la organización de nuestros espacios con un servicio que se ajusta a nuestros horarios." },
-  { name: "Mariana Castro", company: "Corporación Albor", rating: 5, description: "Nos gusta contar con personas que cuidan los espacios con dedicación. La atención es cercana y el seguimiento del servicio nos da confianza." },
-  { name: "Felipe Ruiz", company: "Comercial Nova", rating: 5, description: "El servicio ha sido una buena experiencia para nuestro equipo. Destacamos el orden, el cumplimiento y la disposición para resolver nuestras inquietudes." },
+  { name: "Ramiro", company: "CCI", rating: 5, description: " Excelente servicio. La supervisora ha marcado la diferencia en la calidad del servicio. " },
+  { name: "Sandra", company: "Acomodo", rating: 5, description: "El personal enviado es muy bueno en su laboral, amable y profesional. No tenemos quejas en el servicio." },
+  { name: "Angela", company: "Prime Service", rating: 4, description: "Encontramos un aliado para el cuidado de nuestras instalaciones. Destacamos la puntualidad del personal y la atención a los detalles en cada servicio." },
+  { name: "Jorge Gómez", company: "Aurora", rating: 5, description: "Valoramos el compromiso de las personas que nos acompañan a diario. Su trabajo nos permite concentrarnos en nuestra operación con mayor tranquilidad." },
+  { name: "Lucia", company: "Alcaldía de Bogotá", rating: 5, description: "La presentación de nuestras zonas comunes ha mejorado mucho. Recibimos un servicio constante, con buena disposición para atender cada solicitud." },
+  { name: "Carolina", company: "Gobernación de Cundinamarca", rating: 4, description: "Un equipo amable y dispuesto a escuchar. Nos han acompañado en la organización de nuestros espacios con un servicio que se ajusta a nuestros horarios." },
+  { name: "Sonia", company: "Acueducto de Bogotá", rating: 5, description: "Nos gusta contar con personas que cuidan los espacios con dedicación. La atención es cercana y el seguimiento del servicio nos da confianza." },
+  { name: "Angela", company: "Universidad Militar Nueva Granada", rating: 5, description: "El servicio ha sido una buena experiencia para nuestro equipo. Destacamos el orden, el cumplimiento y la disposición para resolver nuestras inquietudes." },
 ];
 
 export function Reviews() {

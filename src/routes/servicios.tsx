@@ -6,7 +6,7 @@ import { serviceCategories } from "@/data/services";
 
 export const Route = createFileRoute("/servicios")({
   component: ServicesPage,
-  head: () => ({ meta: [{ title: "Eminser | Servicios" }, { name: "description", content: "Explora los servicios de Eminser: Facility Services, Hard Services, Proyectos Personalizados y Experiencia 360°. Encuentra una solución para tu organización." }] }),
+  head: () => ({ meta: [{ title: "Eminser | Servicios" }, { name: "description", content: "Explora los servicios de Eminser: Facility Services, Hard Services y Experiencia 360°. Encuentra una solución para tu organización." }] }),
 });
 
 function ServicesPage() {
@@ -16,9 +16,9 @@ function ServicesPage() {
       <main>
         <header className="bg-muted/40 border-b border-border/40 py-14 sm:py-20">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 text-center">
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Servicios Eminser</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Facility Management</p>
             <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">Una solución para cada espacio</h1>
-            <p className="mt-6 max-w-3xl mx-auto text-lg leading-relaxed text-muted-foreground">Integramos servicios, personas y proyectos para cuidar tus instalaciones y acompañar las necesidades de tu organización.</p>
+            <p className="mt-6 max-w-3xl mx-auto text-lg leading-relaxed text-muted-foreground">Integramos equipos, personas y tecnología para cuidar sus instalaciones y acompañar las necesidades de su organización.</p>
             <nav aria-label="Categorías de servicios" className="mt-9 flex flex-wrap justify-center gap-3">
               {serviceCategories.map((category) => <a key={category.id} href={`#${category.id}`} className="rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold hover:border-primary hover:text-primary transition-colors">{category.title}</a>)}
             </nav>
