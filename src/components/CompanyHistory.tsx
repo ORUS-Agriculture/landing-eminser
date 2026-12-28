@@ -4,15 +4,20 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import teamImage from "@/assets/social-impact.jpg";
 import cleaningImage from "@/assets/hero-cleaning.jpg";
+import hito1997 from "@/assets/hito-1997.jpg";
+import hito1999 from "@/assets/hito-1999.jpeg";
+import hito2010 from "@/assets/hito-2010.png";
+import hito2014 from "@/assets/hito-2014.jpg";
+import hito2023 from "@/assets/hito-2023.png";
 
 // Años, hitos e imágenes de referencia pendientes de validación con Eminser.
 const milestones = [
-  { year: "1997", title: "El inicio de una vocación de servicio", description: "Una historia que comienza con el propósito de cuidar los espacios y construir relaciones cercanas con las personas. Este texto es una propuesta para el primer hito.", image: teamImage },
-  { year: "2005", title: "Nuevos espacios, nuevos retos", description: "Una etapa para contar cómo evolucionaron los servicios y las necesidades de nuestros clientes. Aquí compartiremos los momentos que marcaron este camino.", image: cleaningImage },
-  { year: "2012", title: "Un equipo que crece unido", description: "Las personas son protagonistas de nuestra historia. Este espacio reunirá los aprendizajes y las experiencias que han fortalecido al equipo de Eminser.", image: teamImage },
-  { year: "2018", title: "Una mirada integral al servicio", description: "Aquí contaremos cómo se han conectado nuestras soluciones para acompañar a las organizaciones en el cuidado de sus instalaciones.", image: cleaningImage },
-  { year: "2022", title: "El propósito nos conecta", description: "Un espacio para destacar iniciativas de bienestar, inclusión y cuidado del entorno. Los proyectos y sus fechas se incorporarán con la información definitiva.", image: teamImage },
-  { year: "2026", title: "Seguimos construyendo el futuro", description: "El siguiente capítulo se escribe con las personas y las organizaciones que nos acompañan. Aquí presentaremos los retos y proyectos de esta nueva etapa.", image: cleaningImage },
+  { year: "1997", title: "El inicio de una vocación de servicio", description: "Todo gran proyecto empieza con alguien que se atreve a soñar y a construir. Así nació EMINSER, de la mano de sus fundadores, Armando Sandoval e Irene Ospino, un ejemplo de trabajo y disciplina. Ese legado ha hecho de EMINSER una empresa sólida y sostenible, que genera oportunidades reales para sus colaboradores, quienes construyen día a día esta historia y la suya propia.", image: hito1997 },
+  { year: "1999", title: "Primer gran contrato", description: "Tiendas Makro nos eligió para atender sus operaciones a nivel nacional. Fue la primera gran prueba de nuestra capacidad para operar a gran escala con el mismo estándar de calidad en cada sede.", image: hito1999 },
+  { year: "2010", title: "Calidad certificada", description: "Obtuvimos por primera vez la certificación ISO 9001, que respalda internacionalmente nuestro sistema de gestión de calidad. Desde entonces, cada servicio que prestamos sigue procesos estandarizados, medibles y en mejora continua.", image: hito2010 },
+  { year: "2014", title: "Crecimiento exponencial", description: "Crecimiento exponencial. Con la llegada del Acuerdo Marco de Precios ampliamos nuestro portafolio y sumamos los servicios de jardinería y fumigación. Ese mismo año superamos los 2.000 colaboradores en todo el país, consolidándonos como una empresa lider en la industria. ", image: hito2014 },
+  { year: "2023", title: "Sello de Innovación", description: "La Cámara de Comercio de Bogotá nos otorgó el Sello de Innovación, un reconocimiento a nuestra apuesta por estar a la vanguardia del sector. Seguimos impulsando la investigación y el desarrollo para ser pioneros en nuevas formas de prestar nuestros servicios.", image: hito2023 },
+  { year: "Actualmente", title: "Hacia el facility management del futuro", description: "Junto con nuestros clientes desarrollamos un modelo de facility management que integra tecnologías IoT, robotica y analítica de datos. Queremos que cada decisión sobre sus instalaciones se tome con información en tiempo real y seguir siendo pioneros en la forma de cuidar y operar sus espacios.", image: cleaningImage },
 ];
 
 export function CompanyHistory() {

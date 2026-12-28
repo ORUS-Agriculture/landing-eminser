@@ -8,7 +8,7 @@ export function BlogPreview() {
     <section id="blog" aria-labelledby="blog-preview-title" className="py-20 sm:py-28 bg-muted/40">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
         <div className="mb-12 text-center">
-          <SectionHeading id="blog-preview-title" title="Blog / Noticias" subtitle="Ideas e historias para cuidar los espacios y las personas." />
+          <SectionHeading id="blog-preview-title" title="Blogs / Noticias" subtitle="Ideas prácticas sobre aseo, mantenimiento y facility management." />
           <Link to="/blog" className="inline-flex mt-6 text-sm font-semibold text-primary hover:underline">Ver todo el blog</Link>
         </div>
         <div className="grid gap-8 lg:grid-cols-3">
