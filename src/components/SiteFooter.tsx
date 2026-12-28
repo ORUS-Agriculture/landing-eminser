@@ -45,7 +45,7 @@ export function SiteFooter() {
             <div className="mt-5 space-y-5 text-sm text-muted-foreground">
               <div>
                 <p>WhatsApp comercial</p>
-                <a href="https://wa.me/573168322534" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-semibold text-foreground hover:text-primary"><MessageCircle aria-hidden="true" className="size-5" />+57 316 832 2534<span className="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+                <a href="https://wa.me/573118556930" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-semibold text-foreground hover:text-primary"><MessageCircle aria-hidden="true" className="size-5" />+57 311 855 6930<span className="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
               </div>
               {attentionChannels.map((channel) => (
                 <div key={channel.label}>
