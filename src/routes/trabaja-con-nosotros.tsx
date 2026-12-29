@@ -10,9 +10,9 @@ import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/com
 import cleaning from "@/assets/hero-cleaning-navy.png";
 import team from "@/assets/social-impact.jpg";
 import worker from "@/assets/careers-worker-navy.png";
-import carousel1 from "@/assets/trabajaconnosotros-1.jpg";
+import carousel1 from "@/assets/trabajaconnosotros-1.webp";
 import carousel2 from "@/assets/trabajaconnosotros-2.jpg";
-import carousel3 from "@/assets/trabajaconnosotros-3.jpg";
+import carousel3 from "@/assets/trabajaconnosotros-3.webp";
 import carousel4 from "@/assets/trabajaconnosotros-4.jpg";
 import carousel5 from "@/assets/trabajaconnosotros-5.png";
 import nuestroperfil from "@/assets/nuestro-perfil.jpg";
