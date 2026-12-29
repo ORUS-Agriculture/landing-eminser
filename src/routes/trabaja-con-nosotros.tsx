@@ -13,9 +13,9 @@ import worker from "@/assets/careers-worker-navy.png";
 import carousel1 from "@/assets/trabajaconnosotros-1.webp";
 import carousel2 from "@/assets/trabajaconnosotros-2.jpg";
 import carousel3 from "@/assets/trabajaconnosotros-3.webp";
-import carousel4 from "@/assets/trabajaconnosotros-4.jpg";
+import carousel4 from "@/assets/trabajaconnosotros-4.webp";
 import carousel5 from "@/assets/trabajaconnosotros-5.png";
-import nuestroperfil from "@/assets/nuestro-perfil.jpg";
+import nuestroperfil from "@/assets/nuestro-perfil.webp";
 
 export const Route = createFileRoute("/trabaja-con-nosotros")({
   component: CareersPage,
