@@ -1,7 +1,5 @@
 import { SectionHeading } from "@/components/SectionHeading";
-import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import type { Service, ServiceCategory } from "@/data/services";
 
@@ -12,7 +10,7 @@ function QuoteLink({ service }: { service: Service }) {
 function ServiceCard({ service }: { service: Service }) {
   return (
     <article className="flex flex-col h-full">
-      <img src={service.image} alt={service.alt} width={1000} height={640} loading="lazy" className="w-full aspect-[16/10] rounded-xl object-cover" />
+      <img src={service.image} alt={service.alt} width={1000} height={640} loading="lazy" style={{ objectPosition: service.imagePosition }} className="w-full aspect-[16/10] rounded-xl object-cover" />
       <h3 className="mt-6 text-xl font-semibold tracking-tight text-foreground">{service.title}</h3>
       <p className="mt-3 mb-6 text-base text-muted-foreground leading-relaxed">{service.description}</p>
       <div className="mt-auto flex flex-col items-start gap-3">
@@ -24,9 +22,9 @@ function ServiceCard({ service }: { service: Service }) {
               <DialogTitle className="text-2xl sm:text-3xl leading-tight">{service.title}</DialogTitle>
               <DialogDescription className="pt-3 text-base leading-relaxed">{service.description}</DialogDescription>
             </DialogHeader>
-            <img src={service.image} alt={service.alt} width={1000} height={640} className="w-full h-48 sm:h-64 rounded-xl object-cover" />
+            <img src={service.image} alt={service.alt} width={1000} height={640} style={{ objectPosition: service.imagePosition }} className="w-full h-48 sm:h-64 rounded-xl object-cover" />
             <p className="text-base leading-relaxed text-muted-foreground">{service.details}</p>
-            <div><h4 className="text-lg font-semibold mb-3">¿Cómo te acompañamos?</h4><ul className="list-disc pl-5 space-y-2 text-muted-foreground">{service.scope.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            <div><h4 className="text-lg font-semibold mb-3">{service.scopeTitle ?? "¿Cómo te acompañamos?"}</h4><ul className="list-disc pl-5 space-y-2 text-muted-foreground">{service.scope.map((item) => <li key={item}>{item}</li>)}</ul></div>
             <p className="text-sm text-muted-foreground">El alcance, la frecuencia y los recursos se definen según la evaluación y la cotización de tu servicio.</p>
             <div className="pt-2"><QuoteLink service={service} /></div>
           </DialogContent>
@@ -37,34 +35,14 @@ function ServiceCard({ service }: { service: Service }) {
 }
 
 export function ServiceCategorySection({ category, alternate }: { category: ServiceCategory; alternate: boolean }) {
-  const [api, setApi] = useState<CarouselApi>();
-  const [selected, setSelected] = useState(0);
-  const [snaps, setSnaps] = useState<number[]>([]);
-  useEffect(() => {
-    if (!api) return;
-    const update = () => { setSelected(api.selectedScrollSnap()); setSnaps(api.scrollSnapList()); };
-    update(); api.on("select", update); api.on("reInit", update);
-    return () => { api.off("select", update); api.off("reInit", update); };
-  }, [api]);
-
   return (
     <section id={category.id} aria-labelledby={`${category.id}-title`} className={`scroll-mt-6 py-16 sm:py-20 ${alternate ? "bg-muted/40" : "bg-background"}`}>
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
         <SectionHeading id={`${category.id}-title`} title={category.title} subtitle={category.description} className="mb-10" />
-        <Carousel setApi={setApi} opts={{ align: "start", slidesToScroll: 1 }} aria-label={`Servicios de ${category.title}`}>
-          <CarouselContent className="-ml-6">
-            {category.services.map((service) => <CarouselItem key={service.id} className="pl-6 basis-[90%] sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"><ServiceCard service={service} /></CarouselItem>)}
-          </CarouselContent>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex gap-1" role="group" aria-label={`Posiciones del carrusel de ${category.title}`}>
-              {snaps.length > 1 && snaps.map((_, index) => <button key={index} type="button" onClick={() => api?.scrollTo(index)} aria-label={`Ir a la posición ${index + 1}`} aria-pressed={selected === index} className="flex h-10 min-w-8 items-center justify-center rounded-lg focus-visible:ring-2 focus-visible:ring-primary"><span className={`block h-1.5 rounded-full ${selected === index ? "w-7 bg-primary" : "w-1.5 bg-muted-foreground/30"}`} /></button>)}
-            </div>
-            <div className="flex gap-3">
-              <CarouselPrevious aria-label={`Servicios anteriores de ${category.title}`} className="static size-10 translate-y-0" />
-              <CarouselNext aria-label={`Más servicios de ${category.title}`} className="static size-10 translate-y-0" />
-            </div>
-          </div>
-        </Carousel>
+        {/* Todas las fichas visibles; las filas incompletas quedan alineadas a la izquierda. */}
+        <ul aria-label={`Servicios de ${category.title}`} className="flex flex-wrap gap-6">
+          {category.services.map((service) => <li key={service.id} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)]"><ServiceCard service={service} /></li>)}
+        </ul>
       </div>
     </section>
   );

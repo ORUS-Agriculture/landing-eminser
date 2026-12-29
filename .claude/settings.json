@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(node -e 'const l=require\\(\"lucide-react\"\\);console.log\\([\"Instagram\",\"Facebook\",\"Linkedin\",\"Youtube\"].map\\(n=>n+\":\"+!!l[n]\\).join\\(\" \"\\)\\)')",
+      "Bash(awk '{print $5, $9, $10}')",
+      "Bash(ffprobe -v error -show_entries stream=width,height -of compact \"Imagen 29.JPG\")",
+      "Bash(ffmpeg -v error -y -i \"Imagen 29.JPG\" -vf \"scale=1400:-2:flags=lanczos\" -c:v libwebp -quality 82 \"Imagen 29.webp\")",
+      "Bash(awk '{print $5}')",
+      "Bash(ffprobe -v error -show_entries stream=width,height -of compact \"Imagen 30.jpg\")",
+      "Bash(ffmpeg -v error -y -i \"Imagen 30.jpg\" -vf \"scale='min\\(1400,iw\\)':-2:flags=lanczos\" -c:v libwebp -quality 82 \"Imagen 30.webp\")"
+    ]
+  }
+}

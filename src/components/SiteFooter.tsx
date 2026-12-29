@@ -1,5 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Linkedin, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, Linkedin, MessageCircle, Youtube } from "lucide-react";
+
+const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/eminser.sas/", Icon: Instagram },
+  { label: "Facebook", href: "https://www.facebook.com/eminser.sas1/", Icon: Facebook },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/eminser/home/", Icon: Linkedin },
+  { label: "YouTube", href: "https://www.youtube.com/@eminser", Icon: Youtube },
+];
+
+const attentionChannels = [
+  { label: "Atención al cliente", email: "Atencionalcliente@eminser.com.co", phone: "" },
+  { label: "Reclutamiento", email: "reclutamiento@eminser.com.co", phone: "+57 318 5896322" },
+  { label: "Comercial", email: "comercial@eminser.com.co", phone: "+57 350 2526713" },
+];
 
 export function SiteFooter() {
   return (
@@ -22,14 +35,26 @@ export function SiteFooter() {
           <div>
             <h2 className="font-semibold text-foreground">Redes sociales</h2>
             <div className="mt-5 flex flex-col items-start gap-4 text-sm text-muted-foreground">
-              <div><button type="button" disabled className="flex items-center gap-2 cursor-not-allowed"><Instagram aria-hidden="true" className="size-4" />Instagram</button><p className="mt-1 text-xs">@eminser.ejemplo · Provisional</p></div>
-              <a href="https://www.linkedin.com/company/eminser/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-foreground"><Linkedin aria-hidden="true" className="size-4" />LinkedIn<span className="sr-only"> (abre en otra pestaña)</span></a>
+              {socialLinks.map(({ label, href, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-foreground"><Icon aria-hidden="true" className="size-4" />{label}<span className="sr-only"> (abre en otra pestaña)</span></a>
+              ))}
             </div>
           </div>
           <div>
             <h2 id="contacto" className="font-semibold text-foreground">Canales de atención</h2>
-            <p className="mt-5 text-sm text-muted-foreground">WhatsApp comercial</p>
-            <a href="https://wa.me/573168322534" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"><MessageCircle aria-hidden="true" className="size-5" />+57 316 832 2534<span className="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+            <div className="mt-5 space-y-5 text-sm text-muted-foreground">
+              <div>
+                <p>WhatsApp comercial</p>
+                <a href="https://wa.me/573118556930" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-semibold text-foreground hover:text-primary"><MessageCircle aria-hidden="true" className="size-5" />+57 311 855 6930<span className="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+              </div>
+              {attentionChannels.map((channel) => (
+                <div key={channel.label}>
+                  <p>{channel.label}</p>
+                  <a href={`mailto:${channel.email}`} className="mt-2 block break-words font-semibold text-foreground hover:text-primary">{channel.email}</a>
+                  {channel.phone && <a href={`tel:${channel.phone.replace(/\s/g, "")}`} className="mt-1 block font-semibold text-foreground hover:text-primary">{channel.phone}</a>}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
         <p className="mt-10 border-t border-border/60 pt-6 text-xs text-muted-foreground">© {new Date().getFullYear()} Eminser · Colombia</p>

@@ -8,6 +8,7 @@ import { CompanySelect } from "@/components/CompanySelect";
 import { openOasisLink } from "@/lib/oasis";
 import { EmployeeCalendar } from "@/components/EmployeeCalendar";
 import team from "@/assets/social-impact.jpg";
+import empleadosactuales from "@/assets/empleados-actuales-hero.png";
 
 export const Route = createFileRoute("/empleados")({
   component: EmployeesPage,
@@ -45,7 +46,7 @@ function ElectronicServices() {
   return (
     <section id="servicios-electronicos" aria-labelledby="electronic-title" className="py-16 sm:py-20">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-        <SectionHeading id="electronic-title" title="Servicios Electrónicos" subtitle="Elige tu empresa para ver tus documentos y generar tus certificados." className="mb-10" />
+        <SectionHeading id="electronic-title" title="Servicios Electrónicos" subtitle="Elige tu empresa para ver y generar tus certificados." className="mb-10" />
         <div className="mb-10 flex justify-center text-left"><CompanySelect value={company} onChange={(value) => { setCompany(value); setCertificateError(false); }} /></div>
         {company && <div className="grid lg:grid-cols-[300px_minmax(0,1fr)] gap-6 sm:gap-8 items-start">
           <div className="space-y-3" role="group" aria-label="Documentos y certificados para empleados">
@@ -73,9 +74,7 @@ function EmployeesPage() {
       <SiteNavigation />
       <main>
         <header className="relative">
-          <img src={team} alt="Equipo de trabajadores sonrientes en sus instalaciones" width={1280} height={960} className="w-full h-[480px] sm:h-[560px] object-cover object-center" fetchPriority="high" />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand/30 to-transparent" />
-          <div className="absolute inset-0 max-w-7xl mx-auto px-5 sm:px-8 flex items-end pb-10 sm:items-center sm:pb-0"><div className="max-w-xl rounded-[2rem] rounded-bl-lg bg-white/95 p-7 sm:p-10 text-[#1c2546] shadow-lg"><p className="text-sm font-semibold uppercase tracking-widest text-brand mb-4">Empleados Actuales</p><h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">Tu equipo. Tu espacio.</h1><p className="mt-5 text-base sm:text-lg text-[#58627a] leading-relaxed">Aquí encuentras documentos, servicios y actividades para acompañarte en tu día a día en Eminser.</p></div></div>
+          <img src={empleadosactuales} alt="Equipo de trabajadores sonrientes en sus instalaciones" width={1280} height={960} className="w-full h-[240px] sm:h-[280px] object-cover object-center" fetchPriority="high" />
         </header>
         <ElectronicServices />
         <EmployeeCalendar />

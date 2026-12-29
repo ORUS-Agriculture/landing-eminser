@@ -1,13 +1,13 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import {
-  ArrowRight, BugOff, Coffee, MousePointerClick, ShieldCheck, Sparkles, Sprout, Wrench,
+  ArrowRight, BugOff, Droplets, MousePointerClick, ShieldCheck, Sparkles, Sprout, Wrench,
   type LucideIcon,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import buildingRender from "@/assets/facilities-building-render.png";
 
-type ServiceId = "aseo" | "cafeteria" | "mantenimiento" | "jardineria" | "fumigacion";
+type ServiceId = "aseo" | "plagas" | "jardineria" | "tanques" | "mantenimiento";
 
 type Service = {
   id: ServiceId;
@@ -16,74 +16,92 @@ type Service = {
   zone: string;
   icon: LucideIcon;
   paragraphs: string[];
+  bullets?: string[];
   callout?: string;
 };
 
 const SERVICES: Service[] = [
   {
     id: "aseo",
-    short: "Aseo",
-    title: "Servicio de Aseo",
+    short: "Aseo Integral",
+    title: "Aseo Integral",
     zone: "Oficinas y áreas comunes",
     icon: Sparkles,
     paragraphs: [
-      "Suministramos personal seleccionado, capacitado en técnicas de aseo, manejo adecuado de residuos sólidos, entre otras, debidamente uniformado, con sus elementos básicos de protección personal que hacen la actividad más segura, con productos, elementos y equipos de última tecnología que garantizan la conservación y mantenimiento de las áreas.",
-      "También prestamos asesorías para la recuperación y mantenimiento de las diferentes superficies.",
+      "Ofrecemos soluciones de aseo integral pensadas para conservar sus instalaciones y mantenerlas en óptimas condiciones. El servicio incluye:",
+    ],
+    bullets: [
+      "Selección, contratación y capacitación de personal según el perfil solicitado por el cliente.",
+      "Supervisión continua.",
+      "Suministro de insumos y maquinaria.",
+      "Tratamiento especializado de pisos.",
+      "Informes de gestión periódica.",
     ],
   },
   {
-    id: "cafeteria",
-    short: "Cafetería",
-    title: "Servicio de Cafetería",
-    zone: "Primer piso",
-    icon: Coffee,
+    id: "tanques",
+    short: "Tanques de agua",
+    title: "Gestión integrada de tanques y almacenamiento de agua potable",
+    zone: "Subterraneos y aereos",
+    icon: Droplets,
     paragraphs: [
-      "Para este servicio seleccionamos personal con un alto grado de servicio, capacitado en atención al cliente, etiqueta, protocolo, manejo adecuado de residuos sólidos y manipulación de alimentos.",
-      "Utilizamos insumos como el café de impacto social, derivado en su mayoría de criterios sostenibles o negocios verdes que incorporan prácticas con enfoque ambiental, social y comunitario, desarrollados por poblaciones en situación de vulnerabilidad. También utilizamos grecas ecológicas que ayudan al cuidado del medio ambiente.",
+      "Realizamos la limpieza, desinfección y mantenimiento de tanques aéreos y subterráneos de agua con procedimientos certificados que cumplen los estándares sanitarios correspondientes",
     ],
   },
   {
     id: "mantenimiento",
     short: "Mantenimiento",
-    title: "Servicio de Mantenimiento",
+    title: "Mantenimiento de infraestructura",
     zone: "Cubierta e instalaciones",
     icon: Wrench,
     paragraphs: [
-      "Contamos con un Departamento Operativo y con aliados especializados en obras civiles de gran impacto, así como asesoría e interventoría en construcción, remodelación, mantenimiento y reparaciones locativas menores especializadas.",
-      "También ofrecemos servicios básicos de mantenimientos en electricidad, plomería y reparaciones locativas básicas.",
+      "Mantenemos su activo inmobiliario en óptimas condiciones para que no pierda valor a través de:",
+    ],
+    bullets: [
+      "Técnicos in-house, especializados en redes eléctricas, redes hidrosanitarias y obra civil menor.",
+      "Toderos para mantenimientos locativos básicos.",
+      "Lavado de fachadas, limpieza de cubiertas y canales de agua.",
+      "Mantenimiento preventivo y correctivo de los sistemas hidrosanitario y eléctrico.",
     ],
   },
   {
     id: "jardineria",
-    short: "Jardinería",
-    title: "Servicio de Jardinería",
+    short: "Jardinería y paisajismo",
+    title: "Gestión integrada de jardinería y paisajismo",
     zone: "Zonas verdes",
     icon: Sprout,
     paragraphs: [
-      "Contamos con personal capacitado e idóneo en el mantenimiento básico y recuperación de zonas verdes, plantas y jardines con aplicación de fertilizantes de uso común, así como trasplante y reemplazo de plantas, utilizando maquinaria especializada.",
+      "Cuidamos sus zonas verdes con personal capacitado e idóneo en mantenimeinto y cuidado de jardines, poda, transplante de plantas, aplicación de fertilizantes y paisajismo. ",
     ],
   },
   {
-    id: "fumigacion",
-    short: "Fumigación",
-    title: "Servicio de Fumigación, Desinfección Ambiental y Desratización",
-    zone: "Sótanos y áreas técnicas",
+    id: "plagas",
+    short: "Manejo de plagas",
+    title: "Manejo integrado de plagas",
+    zone: "Sótano y áreas técnicas",
     icon: BugOff,
     paragraphs: [
-      "Contamos con personal capacitado e idóneo en prevención, control de plagas y según la necesidad, usamos métodos como la aspersión o micro nebulización. Para este servicio utilizamos insumos que no generan riesgos para la salud humana. Hacemos control de roedores con colocación de cebos o gel según el caso y suministramos las trampas si el cliente lo requiere.",
+      "Buscamos que sus instalaciones sean espacios sanos y libres de plagas, por lo cual ofrecemos soluciones en:",
+    ],
+    bullets: [
+      "Control de insectos rastreros y voladores",
+      "Control de roedores con cebos y trampas",
+      "Aplicación por aspersión, micronebulización y termonebulización",
+      "Desinfección ambiental",
+      "Control preventivo y normativo"
     ],
     callout:
-      "Para la aplicación de estos servicios contamos con el concepto favorable expedido por la Secretaría de Salud.",
+      " Para la aplicación de estos servicios contamos con el concepto favorable expedido por la autoridad sanitaria correspondiente. (Incluir el mismo aviso en el servicio de gestión integrada de tanques y almacenamiento de agua potable)",
   },
 ];
 
 // Posiciones porcentuales sobre el render; mantienen su ubicación al redimensionar.
 const MARKERS: Record<ServiceId, { x: number; y: number }> = {
-  mantenimiento: { x: 58, y: 10 },
-  aseo: { x: 64, y: 38 },
-  cafeteria: { x: 75, y: 64 },
-  jardineria: { x: 14, y: 72 },
-  fumigacion: { x: 58, y: 86 },
+  mantenimiento: { x: 58, y: 10 }, // equipos de la cubierta
+  aseo: { x: 65, y: 39 }, // auxiliar con carrito, 2.º piso
+  jardineria: { x: 13, y: 69 }, // jardinero en el jardín
+  plagas: { x: 59, y: 83 }, // técnico en el sótano
+  tanques: { x: 80, y: 79 }, // tanques de agua del sótano
 };
 
 export function ServicesBuilding() {
@@ -192,6 +210,12 @@ export function ServicesBuilding() {
                       {p}
                     </p>
                   ))}
+
+                  {s.bullets && (
+                    <ul className="mt-4 list-disc space-y-2 pl-6 text-base sm:text-lg text-muted-foreground leading-relaxed marker:text-primary">
+                      {s.bullets.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  )}
 
                   {s.callout && (
                     <div className="mt-5 flex items-start gap-3 rounded-xl bg-primary/10 border border-primary/20 p-4">

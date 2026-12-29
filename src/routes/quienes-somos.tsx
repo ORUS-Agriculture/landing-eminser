@@ -6,6 +6,7 @@ import { SiteNavigation } from "@/components/SiteNavigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CompanyHistory } from "@/components/CompanyHistory";
 import teamImage from "@/assets/social-impact.jpg";
+import aboutVideo from "@/assets/Video 17.mp4";
 
 export const Route = createFileRoute("/quienes-somos")({
   component: AboutPage,
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/quienes-somos")({
 });
 
 const purpose = [
-  { id: "mision", title: "Misión", subtitle: "Lo que nos mueve cada día", icon: Target, description: "Redefinir la experiencia de uso de espacios físicos al ofrecer servicios integrales de aseo que inspiren a la productividad, el bienestar y al compromiso social, desde las necesidades de nuestros clientes." },
+  { id: "mision", title: "Misión", subtitle: "Lo que nos mueve cada día", icon: Target, description: "Redefinir la experiencia de uso de espacios físicos al ofrecer servicios integrales de aseo y facility management que inspiren a la productividad, el bienestar y al compromiso social, desde las necesidades de nuestros clientes." },
   { id: "vision", title: "Visión", subtitle: "El futuro que queremos construir", icon: Eye, description: "En 2033 seremos una empresa líder en la redefinición de espacios que inspiren a la sociedad colombiana y a otras en el mundo." },
 ];
 
@@ -23,8 +24,8 @@ function AboutPage() {
       <SiteNavigation />
       <main>
         <header className="bg-background overflow-hidden border-b border-border/40">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-12 lg:pt-16 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div className="pb-4 lg:pb-16 max-w-xl">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 items-center">
+            <div className="max-w-xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-6">Quiénes somos · Eminser</p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight" style={{ lineHeight: "1.12" }}>
                 Cuidamos espacios.<br />
@@ -33,8 +34,8 @@ function AboutPage() {
               </h1>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">Somos un equipo con vocación de servicio. Integramos el cuidado de tus instalaciones con el compromiso de generar bienestar para quienes las habitan y las hacen posibles.</p>
             </div>
-            <div className="w-full max-w-xl mx-auto self-end overflow-hidden rounded-t-full bg-primary/10">
-              <img src={teamImage} alt="Equipo de servicios integrales compartiendo en su lugar de trabajo" width={1280} height={960} className="w-full aspect-[1/1] sm:aspect-[6/5] lg:aspect-[1/1] object-cover object-center" fetchPriority="high" />
+            <div className="w-full max-w-3xl mx-auto overflow-hidden rounded-2xl">
+              <video src={aboutVideo} poster={teamImage} aria-label="Video institucional de Eminser" autoPlay muted loop playsInline preload="metadata" className="block w-full aspect-video bg-muted" />
             </div>
           </div>
         </header>
